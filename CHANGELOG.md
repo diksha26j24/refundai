@@ -4,6 +4,29 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8fbb68d] - 2026-12-24 14:52:59 IST
+
+- **Progression**: `9cfaba7` --> `669a377` --> `8fbb68d`
+- **Old Commit Hash**: `9cfaba7`
+- **New Commit Hash**: `8fbb68d`
+- **Timestamp (IST)**: `2026-12-24 14:52:59 IST`
+- **Commit Message**: `feat(learn): implement detailed offline topic screen with guidance, examples, and completion`
+- **Screenshot**: `assets/screenshots/04-topic-detail.png`
+
+### Progression Summary
+Extended `RefundTopic` (`lib/data/models/refund_topic.dart`) with `simpleExplanation`, `whyItMatters`, `commonMistakes`, `relatedTopicIds`, `sourceReferences`, and `lastUpdated`.
+Implemented `TopicDetailScreen` (`lib/screens/topics/topic_detail_screen.dart`) displaying all 11 beginner-friendly offline sections, bookmark toggle, persisted Mark as Completed button, and tappable related topics.
+Added widget tests in `test/widget/topics_flow_test.dart` verifying topic detail rendering and completion toggling.
+Verified with `flutter analyze` (0 issues) and `flutter test` (20/20 passed), and captured `assets/screenshots/04-topic-detail.png` (29,739 bytes). Committed 4 files (`+387 / -5`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the topic detail checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [9cfaba7] - 2026-12-24 14:44:30 IST
 
 - **Progression**: `d7922f0` --> `c4fbec1` --> `9cfaba7`
