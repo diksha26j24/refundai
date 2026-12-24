@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d7922f0] - 2026-12-24 14:38:57 IST
+
+- **Progression**: `583d433` --> `e94881c` --> `d7922f0`
+- **Old Commit Hash**: `583d433`
+- **New Commit Hash**: `d7922f0`
+- **Timestamp (IST)**: `2026-12-24 14:38:57 IST`
+- **Commit Message**: `feat(nav): add 5-tab responsive NavigationBar and NavigationRail shell`
+
+### Progression Summary
+Updated `AppShell` (`lib/screens/shell/app_shell.dart`) to host 5 top-level destinations: Home, Learn, Quiz, Reference, and Settings.
+Implemented responsive layout switching between Material 3 `NavigationBar` (`< 720px` mobile) and `NavigationRail` (`>= 720px` tablet/web) using `IndexedStack` to preserve tab state.
+Updated `AppController.selectTab` to support indexes `0..4` and added `test/widget/app_shell_navigation_test.dart` covering both mobile and tablet/web layouts.
+Verified with `flutter analyze` (0 issues) and `flutter test` (18/18 passed). Committed 3 files (`+150 / -32`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the responsive navigation checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [583d433] - 2026-12-24 14:35:44 IST
 
 - **Progression**: `67dc87b` --> `aecef5e` --> `583d433`
