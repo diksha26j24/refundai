@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f38c81a] - 2026-12-24 15:15:18 IST
+
+- **Progression**: `f1bcc88` --> `cb509ce` --> `f38c81a`
+- **Old Commit Hash**: `f1bcc88`
+- **New Commit Hash**: `f38c81a`
+- **Timestamp (IST)**: `2026-12-24 15:15:18 IST`
+- **Commit Message**: `feat(bookmarks): implement saved topics, recently viewed list, and restart persistence`
+
+### Progression Summary
+Implemented `BookmarksScreen` (`lib/screens/bookmarks/bookmarks_screen.dart`) displaying saved topics with remove-bookmark action, recently viewed topics, direct tap-to-open navigation, and clean empty states.
+Added `test/widget/bookmarks_persistence_test.dart` verifying bookmark/recent tracking, reopening saved topics, and persistence across a simulated app restart.
+Verified with `flutter analyze` (0 issues) and `flutter test` (26/26 passed). Committed 2 files (`+234 / -4`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the bookmarks checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [f1bcc88] - 2026-12-24 15:11:46 IST
 
 - **Progression**: `9911fbb` --> `e484f3c` --> `f1bcc88`
