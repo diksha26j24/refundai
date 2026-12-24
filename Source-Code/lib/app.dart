@@ -54,6 +54,15 @@ class _RefundiaAppState extends State<RefundiaApp> {
             theme: AppTheme.light(),
             darkTheme: AppTheme.dark(),
             themeMode: _controller.themeMode,
+            builder: (BuildContext context, Widget? child) {
+              final MediaQueryData mq = MediaQuery.of(context);
+              return MediaQuery(
+                data: mq.copyWith(
+                  textScaler: TextScaler.linear(_controller.textScale),
+                ),
+                child: child ?? const SizedBox.shrink(),
+              );
+            },
             initialRoute: AppRoutes.splash,
             onGenerateRoute: AppRouter.onGenerateRoute,
           );

@@ -72,6 +72,8 @@ class LocalStorageService {
           const <String>[];
       final List<String> recentSearches =
           _prefs.getStringList(StorageKeys.recentSearches) ?? const <String>[];
+      final double textScale =
+          (_prefs.getDouble(StorageKeys.textScale) ?? 1.0).clamp(0.85, 1.3);
       return UserProgress(
         completedTopicIds: completed,
         bookmarkedTopicIds: bookmarked,
@@ -81,6 +83,7 @@ class LocalStorageService {
         onboardingCompleted: onboardingCompleted,
         recentlyViewedTopicIds: recentlyViewed,
         recentSearches: recentSearches,
+        textScale: textScale,
       );
     } catch (error) {
       throw StorageException(
@@ -158,6 +161,13 @@ class LocalStorageService {
     await _runWrite(
       () => _prefs.setStringList(StorageKeys.recentSearches, queries),
       'Could not save recent searches.',
+    );
+  }
+
+  Future<void> saveTextScale(double scale) async {
+    await _runWrite(
+      () => _prefs.setDouble(StorageKeys.textScale, scale.clamp(0.85, 1.3)),
+      'Could not save text size preference.',
     );
   }
 

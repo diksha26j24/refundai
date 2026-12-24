@@ -13,6 +13,7 @@ class UserProgress {
     this.onboardingCompleted = false,
     this.recentlyViewedTopicIds = const <String>[],
     this.recentSearches = const <String>[],
+    this.textScale = 1.0,
   });
 
   final Set<String> completedTopicIds;
@@ -23,6 +24,7 @@ class UserProgress {
   final bool onboardingCompleted;
   final List<String> recentlyViewedTopicIds;
   final List<String> recentSearches;
+  final double textScale;
 
   UserProgress copyWith({
     Set<String>? completedTopicIds,
@@ -33,6 +35,7 @@ class UserProgress {
     bool? onboardingCompleted,
     List<String>? recentlyViewedTopicIds,
     List<String>? recentSearches,
+    double? textScale,
   }) {
     return UserProgress(
       completedTopicIds: completedTopicIds ?? this.completedTopicIds,
@@ -44,6 +47,7 @@ class UserProgress {
       recentlyViewedTopicIds:
           recentlyViewedTopicIds ?? this.recentlyViewedTopicIds,
       recentSearches: recentSearches ?? this.recentSearches,
+      textScale: textScale ?? this.textScale,
     );
   }
 }

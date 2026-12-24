@@ -34,6 +34,7 @@ class AppController extends ChangeNotifier {
   int get selectedTabIndex => _selectedTabIndex;
   String get topicSearchQuery => _topicSearchQuery;
   ThemeMode get themeMode => _progress.themeMode;
+  double get textScale => _progress.textScale;
   bool get hasCompletedOnboarding => _progress.onboardingCompleted;
 
   List<RefundTopic> get topics => _repository.getTopics();
@@ -282,6 +283,61 @@ class AppController extends ChangeNotifier {
 
     try {
       await _storage?.saveQuizAttempts(updated);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
+  Future<void> setTextScale(double scale) async {
+    final double clamped = scale.clamp(0.85, 1.3);
+    if ((_progress.textScale - clamped).abs() < 0.001) return;
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(textScale: clamped);
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _storage?.saveTextScale(clamped);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
+  Future<void> clearQuizHistory() async {
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(quizAttempts: const <QuizAttempt>[]);
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _storage?.saveQuizAttempts(const <QuizAttempt>[]);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
+  Future<void> clearLearningHistory() async {
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(
+      completedTopicIds: const <String>{},
+      bookmarkedTopicIds: const <String>{},
+      checkedStepIds: const <String>{},
+      recentlyViewedTopicIds: const <String>[],
+    );
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _storage?.saveCompletedTopics(const <String>{});
+      await _storage?.saveBookmarkedTopics(const <String>{});
+      await _storage?.saveCheckedChecklistIds(const <String>{});
+      await _storage?.saveRecentlyViewedTopics(const <String>[]);
     } on StorageException catch (error) {
       _progress = previous;
       _errorMessage = error.message;
