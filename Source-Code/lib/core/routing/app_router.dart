@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/quiz_attempt.dart';
 import '../../screens/bookmarks/bookmarks_screen.dart';
+import '../../screens/home/progress_dashboard_screen.dart';
 import '../../screens/onboarding/onboarding_screen.dart';
 import '../../screens/onboarding/splash_screen.dart';
 import '../../screens/quiz/quiz_result_screen.dart';
@@ -32,6 +33,7 @@ abstract final class AppRoutes {
   static const String bookmarks = '/bookmarks';
   static const String settings = '/settings';
   static const String search = '/search';
+  static const String progressDashboard = '/progress';
 }
 
 /// Centralized route generator separating navigation definitions from UI screens.
@@ -120,6 +122,11 @@ abstract final class AppRouter {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => const GlobalSearchScreen(),
+          );
+        case AppRoutes.progressDashboard:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const ProgressDashboardScreen(),
           );
         default:
           throw RouteNotFoundException('Page not found: ${settings.name}');

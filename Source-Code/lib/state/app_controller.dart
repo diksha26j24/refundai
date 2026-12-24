@@ -59,6 +59,10 @@ class AppController extends ChangeNotifier {
 
   int get totalTopicCount => _repository.getTopics().length;
   int get completedTopicCount => _progress.completedTopicIds.length;
+  int get topicsInProgressCount => _progress.recentlyViewedTopicIds
+      .where((String id) => !_progress.completedTopicIds.contains(id))
+      .length;
+  int get quizAttemptCount => _progress.quizAttempts.length;
   int get bookmarkedTopicCount => _progress.bookmarkedTopicIds.length;
   int get checkedChecklistCount => _progress.checkedStepIds.length;
   int get totalChecklistCount => _repository.getChecklistItems().length;

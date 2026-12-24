@@ -84,11 +84,17 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
                 const SizedBox(height: 16),
-                ProgressSummaryCard(
-                  title: 'Learning Progress',
-                  subtitle: '$completed of $total topics completed',
-                  progress: controller.topicCompletionRate,
-                  trailingLabel: '$percent%',
+                InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () => Navigator.of(
+                    context,
+                  ).pushNamed(AppRoutes.progressDashboard),
+                  child: ProgressSummaryCard(
+                    title: 'Learning Progress',
+                    subtitle: '$completed of $total topics completed',
+                    progress: controller.topicCompletionRate,
+                    trailingLabel: '$percent%',
+                  ),
                 ),
                 if (continueTopic != null) ...[
                   const SizedBox(height: 20),
