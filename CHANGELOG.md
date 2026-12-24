@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f1bcc88] - 2026-12-24 15:11:46 IST
+
+- **Progression**: `9911fbb` --> `e484f3c` --> `f1bcc88`
+- **Old Commit Hash**: `9911fbb`
+- **New Commit Hash**: `f1bcc88`
+- **Timestamp (IST)**: `2026-12-24 15:11:46 IST`
+- **Commit Message**: `feat(search): add offline global search, FAQs, suggestions, and recent searches`
+
+### Progression Summary
+Added `FaqItem` model, `faqs_seed.dart`, and `GlobalSearchService` (`lib/data/services/global_search_service.dart`) for case-insensitive offline search across categories, topics, FAQs, terminology, and reference items.
+Implemented `GlobalSearchScreen` (`lib/screens/search/global_search_screen.dart`) with live search, suggestions, persisted recent searches, clear button, empty results state, and navigation to matching content.
+Wired `/search` in `AppRouter` and `HomeScreen`, and fixed `RefundiaLogo` wordmark overflow on narrow mobile app bars.
+Verified with `flutter analyze` (0 issues) and `flutter test` (24/24 passed). Committed 13 files (`+558 / -5`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the global search checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [9911fbb] - 2026-12-24 14:56:39 IST
 
 - **Progression**: `8fbb68d` --> `50be10c` --> `9911fbb`
