@@ -4,6 +4,29 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9cfaba7] - 2026-12-24 14:44:30 IST
+
+- **Progression**: `d7922f0` --> `c4fbec1` --> `9cfaba7`
+- **Old Commit Hash**: `d7922f0`
+- **New Commit Hash**: `9cfaba7`
+- **Timestamp (IST)**: `2026-12-24 14:44:30 IST`
+- **Commit Message**: `feat(learn): add 10 India-focused learning categories, search, and topic counts`
+- **Screenshot**: `assets/screenshots/03-learning-categories.png`
+
+### Progression Summary
+Added `RefundCategory` model and `categories_seed.dart` with 10 India-focused refund awareness categories.
+Updated `topics_seed.dart` with realistic India-focused guidance (UPI/NPCI auto-reversal & UTR, COD refunds, open-box delivery, UPI AutoPay, IRCTC/airline rules, Consumer Protection Act 2019, NCH 1915, and RBI Ombudsman).
+Implemented `TopicsListScreen` with search, category filter chips, category icon/description/topic-count cards, and bookmark/completion indicators.
+Verified with `flutter analyze` (0 issues) and `flutter test` (19/19 passed), and captured `assets/screenshots/03-learning-categories.png` (30,051 bytes). Committed 7 files (`+579 / -113`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the learning categories checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [d7922f0] - 2026-12-24 14:38:57 IST
 
 - **Progression**: `583d433` --> `e94881c` --> `d7922f0`
