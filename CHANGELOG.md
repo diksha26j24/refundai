@@ -4,6 +4,29 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5fec5d6] - 2026-12-24 15:33:04 IST
+
+- **Progression**: `88b2082` --> `7fd9b20` --> `5fec5d6`
+- **Old Commit Hash**: `88b2082`
+- **New Commit Hash**: `5fec5d6`
+- **Timestamp (IST)**: `2026-12-24 15:33:04 IST`
+- **Commit Message**: `feat(reference): implement searchable offline Reference Centre with Indian resources`
+- **Screenshot**: `assets/screenshots/06-reference-centre.png`
+
+### Progression Summary
+Populated `checklist_seed.dart` (7 phased evidence steps) and `glossary_seed.dart` (5 India-focused refund terms: UTR/RRN, Chargeback, ARN, UPI AutoPay, Restocking Fee).
+Implemented `ReferenceHubScreen` (`lib/screens/reference/reference_hub_screen.dart`) with offline search, interactive tool cards, bookmarking, and expandable sections including verified Indian resources (NCH 1915, RBI CMS, NPCI, E-Daakhil).
+Added `test/widget/reference_flow_test.dart` verifying offline rendering and filtering.
+Verified with `flutter analyze` (0 issues) and `flutter test` (33/33 passed), and captured `assets/screenshots/06-reference-centre.png` (26,236 bytes). Committed 5 files (`+450 / -9`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the Reference Centre checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [88b2082] - 2026-12-24 15:28:11 IST
 
 - **Progression**: `9af8503` --> `6f4fee4` --> `88b2082`
