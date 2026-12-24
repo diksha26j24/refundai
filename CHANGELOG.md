@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d729434] - 2026-12-24 12:59:05 IST
+
+- **Progression**: `2e35a77` --> `8177a30` --> `d729434`
+- **Old Commit Hash**: `2e35a77`
+- **New Commit Hash**: `d729434`
+- **Timestamp (IST)**: `2026-12-24 12:59:05 IST`
+- **Commit Message**: `docs(plan): add Refundia IMPLEMENTATION_PLAN.md`
+
+### Progression Summary
+Added `IMPLEMENTATION_PLAN.md` at the repository root (363 lines) detailing the full Refundia architecture before writing any app code.
+Documented the project goal, problem statement, outcome, target users, features, 12 screens, 4-tab `NavigationBar`, data models, and offline-first `shared_preferences` storage.
+Defined Material 3 light/dark themes, the complete `lib/` structure, milestones M1–M6, mapping of all 25 prompts, 6 screenshot targets, testing strategy, and technical risks.
+`Common-Template/` remained untouched and excluded from staging; no files in `Source-Code/` were modified.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), which covers the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the `IMPLEMENTATION_PLAN.md` authoring checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [2e35a77] - 2026-12-24 12:34:53 IST
 
 - **Progression**: `None (Initial Commit)` --> `2e35a77`
