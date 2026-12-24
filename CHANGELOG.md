@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [67dc87b] - 2026-12-24 14:28:32 IST
+
+- **Progression**: `3a9af50` --> `5c9f993` --> `67dc87b`
+- **Old Commit Hash**: `3a9af50`
+- **New Commit Hash**: `67dc87b`
+- **Timestamp (IST)**: `2026-12-24 14:28:32 IST`
+- **Commit Message**: `feat(onboarding): add splash screen, 5-step onboarding, and local persistence`
+
+### Progression Summary
+Added `SplashScreen` (`lib/screens/onboarding/splash_screen.dart`) displaying `RefundiaLogo`, `Refundia`, and the tagline `Understand Your Refund Rights.` with a smooth fade-in transition.
+Added `OnboardingScreen` (`lib/screens/onboarding/onboarding_screen.dart`) with 5 plain-language slides, `Skip`, `Next`, and `Get Started` actions, requiring no login.
+Persisted `refundia.onboarding_completed` locally via `LocalStorageService`, `UserProgress`, and `AppController`, and wired `AppRouter` to launch from `/splash`.
+Verified with `flutter analyze` (0 issues) and `flutter test` (16/16 passed). Committed 11 files (`+372 / -2`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the splash and onboarding checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [3a9af50] - 2026-12-24 14:21:26 IST
 
 - **Progression**: `5283076` --> `e77c25e` --> `3a9af50`
