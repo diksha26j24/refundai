@@ -1,6 +1,6 @@
 import 'topic_example.dart';
 
-/// Stub model for a refund awareness topic guide (completed in Milestone M1).
+/// Domain model for an offline refund awareness topic guide.
 class RefundTopic {
   const RefundTopic({
     required this.id,
@@ -12,6 +12,12 @@ class RefundTopic {
     required this.examples,
     required this.redFlags,
     required this.iconName,
+    this.simpleExplanation = '',
+    this.whyItMatters = '',
+    this.commonMistakes = const <String>[],
+    this.relatedTopicIds = const <String>[],
+    this.sourceReferences = const <String>[],
+    this.lastUpdated = '2026-12-24',
   });
 
   final String id;
@@ -23,4 +29,10 @@ class RefundTopic {
   final List<TopicExample> examples;
   final List<String> redFlags;
   final String iconName;
+  final String simpleExplanation;
+  final String whyItMatters;
+  final List<String> commonMistakes;
+  final List<String> relatedTopicIds;
+  final List<String> sourceReferences;
+  final String lastUpdated;
 }
