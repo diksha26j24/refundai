@@ -2,8 +2,10 @@ import '../models/checklist_item.dart';
 import '../models/glossary_term.dart';
 import '../models/message_template.dart';
 import '../models/quiz_question.dart';
+import '../models/refund_category.dart';
 import '../models/refund_tip.dart';
 import '../models/refund_topic.dart';
+import '../seed/categories_seed.dart';
 import '../seed/checklist_seed.dart';
 import '../seed/glossary_seed.dart';
 import '../seed/quiz_seed.dart';
@@ -15,6 +17,7 @@ import '../seed/topics_seed.dart';
 class RefundiaRepository {
   const RefundiaRepository({
     this._topics = kTopicsSeed,
+    this._categories = kCategoriesSeed,
     this._tips = kTipsSeed,
     this._quizQuestions = kQuizSeed,
     this._checklistItems = kChecklistSeed,
@@ -23,6 +26,7 @@ class RefundiaRepository {
   });
 
   final List<RefundTopic> _topics;
+  final List<RefundCategory> _categories;
   final List<RefundTip> _tips;
   final List<QuizQuestion> _quizQuestions;
   final List<ChecklistItem> _checklistItems;
@@ -36,6 +40,15 @@ class RefundiaRepository {
       if (topic.id == id) return topic;
     }
     return null;
+  }
+
+  List<RefundCategory> getCategoriesMeta() =>
+      List<RefundCategory>.unmodifiable(_categories);
+
+  List<RefundTopic> getTopicsForCategory(String categoryTitle) {
+    return _topics
+        .where((RefundTopic topic) => topic.category == categoryTitle)
+        .toList(growable: false);
   }
 
   List<String> getCategories() {
