@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/models/quiz_attempt.dart';
 import '../../screens/bookmarks/bookmarks_screen.dart';
 import '../../screens/onboarding/onboarding_screen.dart';
 import '../../screens/onboarding/splash_screen.dart';
@@ -63,14 +64,27 @@ abstract final class AppRouter {
             builder: (_) => TopicDetailScreen(topicId: args),
           );
         case AppRoutes.quizSession:
+          final Object? args = settings.arguments;
+          String quizTitle = 'Mixed Refund Awareness Quiz';
+          String? topicId;
+          if (args is Map<String, String?>) {
+            quizTitle = args['quizTitle'] ?? quizTitle;
+            topicId = args['topicId'];
+          }
           return MaterialPageRoute<void>(
             settings: settings,
-            builder: (_) => const QuizSessionScreen(),
+            builder: (_) => QuizSessionScreen(
+              quizTitle: quizTitle,
+              topicId: topicId,
+            ),
           );
         case AppRoutes.quizResult:
+          final QuizAttempt? attempt = settings.arguments is QuizAttempt
+              ? settings.arguments as QuizAttempt
+              : null;
           return MaterialPageRoute<void>(
             settings: settings,
-            builder: (_) => const QuizResultScreen(),
+            builder: (_) => QuizResultScreen(attempt: attempt),
           );
         case AppRoutes.checklist:
           return MaterialPageRoute<void>(
