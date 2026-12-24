@@ -9,6 +9,7 @@ import '../../screens/reference/checklist_screen.dart';
 import '../../screens/reference/glossary_screen.dart';
 import '../../screens/reference/guidance_workflow_screen.dart';
 import '../../screens/reference/templates_screen.dart';
+import '../../screens/search/global_search_screen.dart';
 import '../../screens/settings/settings_screen.dart';
 import '../../screens/shell/app_shell.dart';
 import '../../screens/topics/topic_detail_screen.dart';
@@ -29,6 +30,7 @@ abstract final class AppRoutes {
   static const String templates = '/reference/templates';
   static const String bookmarks = '/bookmarks';
   static const String settings = '/settings';
+  static const String search = '/search';
 }
 
 /// Centralized route generator separating navigation definitions from UI screens.
@@ -99,6 +101,11 @@ abstract final class AppRouter {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => const SettingsScreen(),
+          );
+        case AppRoutes.search:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const GlobalSearchScreen(),
           );
         default:
           throw RouteNotFoundException('Page not found: ${settings.name}');

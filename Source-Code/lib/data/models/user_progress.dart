@@ -12,6 +12,7 @@ class UserProgress {
     this.themeMode = ThemeMode.system,
     this.onboardingCompleted = false,
     this.recentlyViewedTopicIds = const <String>[],
+    this.recentSearches = const <String>[],
   });
 
   final Set<String> completedTopicIds;
@@ -21,6 +22,7 @@ class UserProgress {
   final ThemeMode themeMode;
   final bool onboardingCompleted;
   final List<String> recentlyViewedTopicIds;
+  final List<String> recentSearches;
 
   UserProgress copyWith({
     Set<String>? completedTopicIds,
@@ -30,6 +32,7 @@ class UserProgress {
     ThemeMode? themeMode,
     bool? onboardingCompleted,
     List<String>? recentlyViewedTopicIds,
+    List<String>? recentSearches,
   }) {
     return UserProgress(
       completedTopicIds: completedTopicIds ?? this.completedTopicIds,
@@ -40,6 +43,7 @@ class UserProgress {
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
       recentlyViewedTopicIds:
           recentlyViewedTopicIds ?? this.recentlyViewedTopicIds,
+      recentSearches: recentSearches ?? this.recentSearches,
     );
   }
 }

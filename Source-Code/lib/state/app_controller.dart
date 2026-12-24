@@ -134,6 +134,43 @@ class AppController extends ChangeNotifier {
     }
   }
 
+  Future<void> addRecentSearch(String query) async {
+    final String trimmed = query.trim();
+    if (trimmed.isEmpty) return;
+    final List<String> updated = <String>[
+      trimmed,
+      ..._progress.recentSearches.where(
+        (String q) => q.toLowerCase() != trimmed.toLowerCase(),
+      ),
+    ].take(6).toList(growable: false);
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(recentSearches: updated);
+    notifyListeners();
+
+    try {
+      await _storage?.saveRecentSearches(updated);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
+  Future<void> clearRecentSearches() async {
+    if (_progress.recentSearches.isEmpty) return;
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(recentSearches: const <String>[]);
+    notifyListeners();
+
+    try {
+      await _storage?.saveRecentSearches(const <String>[]);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
   void clearError() {
     if (_errorMessage == null) return;
     _errorMessage = null;

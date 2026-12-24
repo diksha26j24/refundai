@@ -37,6 +37,11 @@ class HomeScreen extends StatelessWidget {
         title: const RefundiaLogo(size: 30, showWordmark: true),
         actions: [
           IconButton(
+            tooltip: 'Search',
+            onPressed: () => Navigator.of(context).pushNamed(AppRoutes.search),
+            icon: const Icon(Icons.search),
+          ),
+          IconButton(
             tooltip: 'Bookmarks',
             onPressed: () =>
                 Navigator.of(context).pushNamed(AppRoutes.bookmarks),

@@ -40,11 +40,14 @@ class RefundiaLogo extends StatelessWidget {
       children: [
         mark,
         const SizedBox(width: 10),
-        Text(
-          'Refundia',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.2,
+        Flexible(
+          child: Text(
+            'Refundia',
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.2,
+            ),
           ),
         ),
       ],

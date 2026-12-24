@@ -59,6 +59,8 @@ class LocalStorageService {
       final List<String> recentlyViewed =
           _prefs.getStringList(StorageKeys.recentlyViewedTopics) ??
           const <String>[];
+      final List<String> recentSearches =
+          _prefs.getStringList(StorageKeys.recentSearches) ?? const <String>[];
       return UserProgress(
         completedTopicIds: completed,
         bookmarkedTopicIds: bookmarked,
@@ -67,6 +69,7 @@ class LocalStorageService {
         themeMode: themeMode,
         onboardingCompleted: onboardingCompleted,
         recentlyViewedTopicIds: recentlyViewed,
+        recentSearches: recentSearches,
       );
     } catch (error) {
       throw StorageException(
@@ -137,6 +140,13 @@ class LocalStorageService {
     await _runWrite(
       () => _prefs.setStringList(StorageKeys.recentlyViewedTopics, topicIds),
       'Could not save recently viewed topics.',
+    );
+  }
+
+  Future<void> saveRecentSearches(List<String> queries) async {
+    await _runWrite(
+      () => _prefs.setStringList(StorageKeys.recentSearches, queries),
+      'Could not save recent searches.',
     );
   }
 

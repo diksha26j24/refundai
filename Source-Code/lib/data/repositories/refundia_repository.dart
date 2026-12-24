@@ -1,4 +1,5 @@
 import '../models/checklist_item.dart';
+import '../models/faq_item.dart';
 import '../models/glossary_term.dart';
 import '../models/message_template.dart';
 import '../models/quiz_question.dart';
@@ -7,6 +8,7 @@ import '../models/refund_tip.dart';
 import '../models/refund_topic.dart';
 import '../seed/categories_seed.dart';
 import '../seed/checklist_seed.dart';
+import '../seed/faqs_seed.dart';
 import '../seed/glossary_seed.dart';
 import '../seed/quiz_seed.dart';
 import '../seed/templates_seed.dart';
@@ -23,6 +25,7 @@ class RefundiaRepository {
     this._checklistItems = kChecklistSeed,
     this._glossaryTerms = kGlossarySeed,
     this._messageTemplates = kTemplatesSeed,
+    this._faqs = kFaqsSeed,
   });
 
   final List<RefundTopic> _topics;
@@ -32,6 +35,7 @@ class RefundiaRepository {
   final List<ChecklistItem> _checklistItems;
   final List<GlossaryTerm> _glossaryTerms;
   final List<MessageTemplate> _messageTemplates;
+  final List<FaqItem> _faqs;
 
   List<RefundTopic> getTopics() => List<RefundTopic>.unmodifiable(_topics);
 
@@ -79,4 +83,6 @@ class RefundiaRepository {
 
   List<MessageTemplate> getMessageTemplates() =>
       List<MessageTemplate>.unmodifiable(_messageTemplates);
+
+  List<FaqItem> getFaqs() => List<FaqItem>.unmodifiable(_faqs);
 }
