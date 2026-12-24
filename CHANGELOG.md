@@ -4,6 +4,29 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [583d433] - 2026-12-24 14:35:44 IST
+
+- **Progression**: `67dc87b` --> `aecef5e` --> `583d433`
+- **Old Commit Hash**: `67dc87b`
+- **New Commit Hash**: `583d433`
+- **Timestamp (IST)**: `2026-12-24 14:35:44 IST`
+- **Commit Message**: `feat(m2): implement Home dashboard, 8-topic seed, and recent topic tracking`
+- **Screenshot**: `assets/screenshots/02-home-dashboard-m2.png`
+
+### Progression Summary
+Populated `topics_seed.dart` with 8 plain-language refund awareness topics (basics, evidence, damaged items, late delivery, digital subscriptions, duplicate charges, policy traps, escalation).
+Upgraded `HomeScreen` (`lib/screens/home/home_screen.dart`) with Welcome banner, `SearchInputField`, Learning Progress, Continue Learning, Featured Learning Topics, Quiz & Quick Reference shortcuts, Recently Viewed Topics, and Daily Refund Awareness Tip.
+Added local persistence for `recentlyViewedTopicIds` and `topicSearchQuery` across `UserProgress`, `LocalStorageService`, and `AppController`.
+Verified with `flutter analyze` (0 issues) and `flutter test` (16/16 passed), and captured `assets/screenshots/02-home-dashboard-m2.png` (13,524 bytes). Committed 9 files (`+561 / -142`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the Home dashboard M2 checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [67dc87b] - 2026-12-24 14:28:32 IST
 
 - **Progression**: `3a9af50` --> `5c9f993` --> `67dc87b`
