@@ -4,6 +4,29 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [efc7fdc] - 2026-12-24 15:22:50 IST
+
+- **Progression**: `f38c81a` --> `8a4f43b` --> `efc7fdc`
+- **Old Commit Hash**: `f38c81a`
+- **New Commit Hash**: `efc7fdc`
+- **Timestamp (IST)**: `2026-12-24 15:22:50 IST`
+- **Commit Message**: `feat(quiz): implement interactive quiz engine, question bank, and scoring tests`
+- **Screenshot**: `assets/screenshots/05-quiz-engine.png`
+
+### Progression Summary
+Populated `quiz_seed.dart` with 14 unambiguous 4-option MCQs across all 10 India-focused refund awareness topics with plain-language explanations.
+Implemented `QuizSessionController` (`lib/state/quiz_session_controller.dart`) and built `QuizHubScreen`, `QuizSessionScreen`, and `QuizResultScreen` with `AppRouter` argument wiring.
+Added unit and widget tests in `test/unit/quiz_session_controller_test.dart` and `test/widget/quiz_flow_test.dart` covering answer validation, scoring, explanations, and attempt persistence.
+Verified with `flutter analyze` (0 issues) and `flutter test` (28/28 passed), and captured `assets/screenshots/05-quiz-engine.png` (29,829 bytes). Committed 9 files (`+937 / -21`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the quiz engine checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [f38c81a] - 2026-12-24 15:15:18 IST
 
 - **Progression**: `f1bcc88` --> `cb509ce` --> `f38c81a`
