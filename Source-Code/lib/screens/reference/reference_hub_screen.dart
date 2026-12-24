@@ -173,6 +173,23 @@ class _ReferenceHubScreenState extends State<ReferenceHubScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 10),
+                RefundiaCard(
+                  onTap: () => Navigator.of(context).pushNamed(AppRoutes.faqs),
+                  child: Row(
+                    children: [
+                      Icon(Icons.help_outline, color: scheme.primary),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'Frequently Asked Questions (FAQs)',
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                      ),
+                      Icon(Icons.chevron_right, color: scheme.onSurfaceVariant),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 18),
                 const SectionHeader(title: 'Offline Quick Reference'),
                 const SizedBox(height: 10),
