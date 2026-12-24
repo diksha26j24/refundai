@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3a9af50] - 2026-12-24 14:21:26 IST
+
+- **Progression**: `5283076` --> `e77c25e` --> `3a9af50`
+- **Old Commit Hash**: `5283076`
+- **New Commit Hash**: `3a9af50`
+- **Timestamp (IST)**: `2026-12-24 14:21:26 IST`
+- **Commit Message**: `feat(design): add Refundia logo, M3 theme components, and reusable cards/dialogs`
+
+### Progression Summary
+Added `RefundiaLogo` (`lib/widgets/refundia_logo.dart`), a clean geometric return-arrow brand mark with optional wordmark and accessibility semantics.
+Expanded Material 3 light and dark `AppTheme` (`lib/core/theme/app_theme.dart`) with `DialogThemeData`, `TextButtonThemeData`, `SnackBarThemeData`, and `ChipThemeData`.
+Added reusable `RefundiaCard` and `AppDialogs` (`showConfirmDialog` / `showInfoDialog`), and refined `HomeScreen` to use a clean tonal header with `RefundiaLogo` instead of a gradient.
+Verified with `flutter analyze` (0 issues) and `flutter test` (14/14 passed). Committed 6 files (`+295 / -32`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the design system checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [5283076] - 2026-12-24 14:13:44 IST
 
 - **Progression**: `6889f60` --> `8776084` --> `5283076`
