@@ -15,10 +15,15 @@ class LocalStorageService {
 
   final SharedPreferences _prefs;
 
+  static const int currentSchemaVersion = 1;
+
   /// Creates a service backed by the device's SharedPreferences instance.
   static Future<LocalStorageService> create() async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
+      if (!prefs.containsKey(StorageKeys.schemaVersion)) {
+        await prefs.setInt(StorageKeys.schemaVersion, currentSchemaVersion);
+      }
       return LocalStorageService(prefs);
     } catch (error) {
       throw StorageException(
@@ -48,7 +53,13 @@ class LocalStorageService {
       for (final String encoded in rawAttempts) {
         final Object? decoded = jsonDecode(encoded);
         if (decoded is Map<String, dynamic>) {
-          attempts.add(QuizAttempt.fromJson(decoded));
+          final QuizAttempt attempt = QuizAttempt.fromJson(decoded);
+          if (attempt.id.isNotEmpty &&
+              attempt.total >= 0 &&
+              attempt.score >= 0 &&
+              attempt.score <= attempt.total) {
+            attempts.add(attempt);
+          }
         }
       }
       final ThemeMode themeMode = _decodeThemeMode(

@@ -8,4 +8,5 @@ abstract final class StorageKeys {
   static const String onboardingCompleted = 'refundia.onboarding_completed';
   static const String recentlyViewedTopics = 'refundia.recently_viewed_topics';
   static const String recentSearches = 'refundia.recent_searches';
+  static const String schemaVersion = 'refundia.schema_version';
 }

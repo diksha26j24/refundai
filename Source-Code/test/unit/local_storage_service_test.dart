@@ -77,4 +77,43 @@ void main() {
 
     expect(service.loadProgress, throwsA(isA<StorageException>()));
   });
+
+  test('persists all offline state across restart and validates attempts', () async {
+    final LocalStorageService s1 = await LocalStorageService.create();
+    await s1.saveOnboardingCompleted(true);
+    await s1.saveCompletedTopics(<String>{'topic-upi-refunds'});
+    await s1.saveBookmarkedTopics(<String>{'topic-refund-vs-return'});
+    await s1.saveRecentlyViewedTopics(<String>['topic-upi-refunds']);
+    await s1.saveRecentSearches(<String>['UPI', 'Chargeback']);
+    await s1.saveThemeMode(ThemeMode.light);
+    await s1.saveQuizAttempts(<QuizAttempt>[
+      QuizAttempt(
+        id: 'valid-1',
+        quizTitle: 'UPI Quiz',
+        score: 2,
+        total: 2,
+        completedAt: DateTime.utc(2026, 12, 24),
+        selectedAnswers: const <String, int>{'q-upi-1': 0},
+      ),
+      QuizAttempt(
+        id: '', // invalid empty id
+        quizTitle: 'Invalid',
+        score: 5,
+        total: 2,
+        completedAt: DateTime.utc(2026, 12, 24),
+        selectedAnswers: const <String, int>{},
+      ),
+    ]);
+
+    final LocalStorageService s2 = await LocalStorageService.create();
+    final loaded = s2.loadProgress();
+    expect(loaded.onboardingCompleted, isTrue);
+    expect(loaded.completedTopicIds, <String>{'topic-upi-refunds'});
+    expect(loaded.bookmarkedTopicIds, <String>{'topic-refund-vs-return'});
+    expect(loaded.recentlyViewedTopicIds, <String>['topic-upi-refunds']);
+    expect(loaded.recentSearches, <String>['UPI', 'Chargeback']);
+    expect(loaded.themeMode, ThemeMode.light);
+    expect(loaded.quizAttempts, hasLength(1));
+    expect(loaded.quizAttempts.first.id, 'valid-1');
+  });
 }
