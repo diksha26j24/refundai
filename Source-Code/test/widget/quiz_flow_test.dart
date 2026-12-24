@@ -64,7 +64,8 @@ void main() {
     await tester.tap(find.text('Finish Quiz'));
     await tester.pumpAndSettle();
 
-    expect(find.text('2 / 2 (100%)'), findsOneWidget);
+    expect(find.text('100%'), findsOneWidget);
+    expect(find.text('Completed • Passed'), findsOneWidget);
     expect(controller.progress.quizAttempts, hasLength(1));
   });
 }
