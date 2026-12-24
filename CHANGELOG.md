@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [88b2082] - 2026-12-24 15:28:11 IST
+
+- **Progression**: `9af8503` --> `6f4fee4` --> `88b2082`
+- **Old Commit Hash**: `9af8503`
+- **New Commit Hash**: `88b2082`
+- **Timestamp (IST)**: `2026-12-24 15:28:11 IST`
+- **Commit Message**: `feat(progress): add learning progress dashboard with real metrics and reset`
+
+### Progression Summary
+Added `topicsInProgressCount` and `quizAttemptCount` to `AppController` (`lib/state/app_controller.dart`) computed strictly from real local `UserProgress` data.
+Built `ProgressDashboardScreen` (`lib/screens/home/progress_dashboard_screen.dart`) tracking completed/in-progress topics, quiz attempts, average quiz score, bookmarks, recently visited topics, and confirmed Reset Progress.
+Wired `/progress` in `AppRouter` and `HomeScreen`, and added `test/unit/progress_dashboard_test.dart` verifying calculation, persistence, and reset.
+Verified with `flutter analyze` (0 issues) and `flutter test` (32/32 passed). Committed 5 files (`+289 / -5`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the progress dashboard checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [9af8503] - 2026-12-24 15:25:33 IST
 
 - **Progression**: `efc7fdc` --> `9df746e` --> `9af8503`
