@@ -11,14 +11,59 @@ import '../seed/templates_seed.dart';
 import '../seed/tips_seed.dart';
 import '../seed/topics_seed.dart';
 
-/// Read-only bundled content repository (expanded in Milestone M1).
+/// Read-only bundled content repository for Refundia.
 class RefundiaRepository {
-  const RefundiaRepository();
+  const RefundiaRepository({
+    this._topics = kTopicsSeed,
+    this._tips = kTipsSeed,
+    this._quizQuestions = kQuizSeed,
+    this._checklistItems = kChecklistSeed,
+    this._glossaryTerms = kGlossarySeed,
+    this._messageTemplates = kTemplatesSeed,
+  });
 
-  List<RefundTopic> getTopics() => kTopicsSeed;
-  List<RefundTip> getTips() => kTipsSeed;
-  List<QuizQuestion> getQuizQuestions() => kQuizSeed;
-  List<ChecklistItem> getChecklistItems() => kChecklistSeed;
-  List<GlossaryTerm> getGlossaryTerms() => kGlossarySeed;
-  List<MessageTemplate> getMessageTemplates() => kTemplatesSeed;
+  final List<RefundTopic> _topics;
+  final List<RefundTip> _tips;
+  final List<QuizQuestion> _quizQuestions;
+  final List<ChecklistItem> _checklistItems;
+  final List<GlossaryTerm> _glossaryTerms;
+  final List<MessageTemplate> _messageTemplates;
+
+  List<RefundTopic> getTopics() => List<RefundTopic>.unmodifiable(_topics);
+
+  RefundTopic? getTopicById(String id) {
+    for (final RefundTopic topic in _topics) {
+      if (topic.id == id) return topic;
+    }
+    return null;
+  }
+
+  List<String> getCategories() {
+    final Set<String> categories = <String>{
+      for (final RefundTopic topic in _topics) topic.category,
+    };
+    return categories.toList()..sort();
+  }
+
+  List<RefundTip> getTips() => List<RefundTip>.unmodifiable(_tips);
+
+  RefundTip? getFeaturedTip() => _tips.isEmpty ? null : _tips.first;
+
+  List<QuizQuestion> getQuizQuestions() =>
+      List<QuizQuestion>.unmodifiable(_quizQuestions);
+
+  List<QuizQuestion> getQuestionsForTopic(String topicId) {
+    return _quizQuestions
+        .where((QuizQuestion question) => question.topicId == topicId)
+        .toList(growable: false);
+  }
+
+  List<ChecklistItem> getChecklistItems() =>
+      List<ChecklistItem>.unmodifiable(_checklistItems);
+
+  List<GlossaryTerm> getGlossaryTerms() =>
+      List<GlossaryTerm>.unmodifiable(_glossaryTerms);
+
+  List<MessageTemplate> getMessageTemplates() =>
+      List<MessageTemplate>.unmodifiable(_messageTemplates);
 }

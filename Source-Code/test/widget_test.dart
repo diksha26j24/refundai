@@ -1,16 +1,68 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:refundia/app.dart';
+import 'package:refundia/core/routing/app_router.dart';
+import 'package:refundia/data/repositories/refundia_repository.dart';
+import 'package:refundia/state/app_controller.dart';
+import 'package:refundia/state/app_scope.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('RefundiaApp renders bottom navigation shell', (
+  setUp(() {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+  });
+
+  testWidgets('RefundiaApp renders M1 Home dashboard and switches tabs', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const RefundiaApp());
+    final AppController controller = AppController(
+      repository: const RefundiaRepository(),
+    );
+    await controller.initialize();
+
+    await tester.pumpWidget(RefundiaApp(controller: controller));
+    await tester.pumpAndSettle();
 
     expect(find.text('Refundia'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Learn'), findsOneWidget);
-    expect(find.text('Quiz'), findsOneWidget);
-    expect(find.text('Reference'), findsOneWidget);
+    expect(find.text('Know your refund steps clearly.'), findsOneWidget);
+    expect(find.text('Your Learning Progress'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Featured Refund Tip'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Featured Refund Tip'), findsOneWidget);
+
+    await tester.tap(find.text('Learn').last);
+    await tester.pumpAndSettle();
+    expect(controller.selectedTabIndex, 1);
+
+    await tester.tap(find.text('Reference').last);
+    await tester.pumpAndSettle();
+    expect(controller.selectedTabIndex, 3);
+  });
+
+  testWidgets('AppRouter shows friendly error view for unknown route', (
+    WidgetTester tester,
+  ) async {
+    final AppController controller = AppController(
+      repository: const RefundiaRepository(),
+    );
+    await controller.initialize();
+
+    await tester.pumpWidget(
+      AppScope(
+        controller: controller,
+        child: MaterialApp(
+          onGenerateRoute: AppRouter.onGenerateRoute,
+          initialRoute: '/does-not-exist',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Could not open screen'), findsOneWidget);
+    expect(find.text('Back to Home'), findsOneWidget);
   });
 }

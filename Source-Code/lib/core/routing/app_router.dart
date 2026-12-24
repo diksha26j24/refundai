@@ -1,0 +1,100 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../screens/bookmarks/bookmarks_screen.dart';
+import '../../screens/quiz/quiz_result_screen.dart';
+import '../../screens/quiz/quiz_session_screen.dart';
+import '../../screens/reference/checklist_screen.dart';
+import '../../screens/reference/glossary_screen.dart';
+import '../../screens/reference/templates_screen.dart';
+import '../../screens/settings/settings_screen.dart';
+import '../../screens/shell/app_shell.dart';
+import '../../screens/topics/topic_detail_screen.dart';
+import '../../widgets/app_error_view.dart';
+import '../errors/app_exception.dart';
+
+/// Named route constants for Refundia.
+abstract final class AppRoutes {
+  static const String home = '/';
+  static const String topicDetail = '/topics/detail';
+  static const String quizSession = '/quiz/session';
+  static const String quizResult = '/quiz/result';
+  static const String checklist = '/reference/checklist';
+  static const String glossary = '/reference/glossary';
+  static const String templates = '/reference/templates';
+  static const String bookmarks = '/bookmarks';
+  static const String settings = '/settings';
+}
+
+/// Centralized route generator separating navigation definitions from UI screens.
+abstract final class AppRouter {
+  static Route<dynamic> onGenerateRoute(RouteSettings settings) {
+    try {
+      switch (settings.name) {
+        case AppRoutes.home:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const AppShell(),
+          );
+        case AppRoutes.topicDetail:
+          final Object? args = settings.arguments;
+          if (args is! String || args.isEmpty) {
+            throw const RouteNotFoundException('Topic ID is missing.');
+          }
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => TopicDetailScreen(topicId: args),
+          );
+        case AppRoutes.quizSession:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const QuizSessionScreen(),
+          );
+        case AppRoutes.quizResult:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const QuizResultScreen(),
+          );
+        case AppRoutes.checklist:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const ChecklistScreen(),
+          );
+        case AppRoutes.glossary:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const GlossaryScreen(),
+          );
+        case AppRoutes.templates:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const TemplatesScreen(),
+          );
+        case AppRoutes.bookmarks:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const BookmarksScreen(),
+          );
+        case AppRoutes.settings:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const SettingsScreen(),
+          );
+        default:
+          throw RouteNotFoundException('Page not found: ${settings.name}');
+      }
+    } on AppException catch (error) {
+      return MaterialPageRoute<void>(
+        settings: settings,
+        builder: (BuildContext context) => Scaffold(
+          appBar: AppBar(title: const Text('Navigation Error')),
+          body: AppErrorView(
+            title: 'Could not open screen',
+            message: error.message,
+            actionLabel: 'Back to Home',
+            onAction: () => Navigator.of(context).popUntil((r) => r.isFirst),
+          ),
+        ),
+      );
+    }
+  }
+}

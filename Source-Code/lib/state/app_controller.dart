@@ -1,14 +1,204 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Application state controller stub (implemented in Milestone M1).
+import '../core/constants/app_constants.dart';
+import '../core/errors/app_exception.dart';
+import '../data/models/quiz_attempt.dart';
+import '../data/models/refund_tip.dart';
+import '../data/models/refund_topic.dart';
+import '../data/models/user_progress.dart';
+import '../data/repositories/refundia_repository.dart';
+import '../data/services/local_storage_service.dart';
+
+/// Lightweight ChangeNotifier managing Refundia's state and business logic.
 class AppController extends ChangeNotifier {
-  ThemeMode _themeMode = ThemeMode.system;
+  AppController({
+    required this._repository,
+    this._storage,
+  });
 
-  ThemeMode get themeMode => _themeMode;
+  final RefundiaRepository _repository;
+  final LocalStorageService? _storage;
 
-  void setThemeMode(ThemeMode mode) {
-    if (_themeMode == mode) return;
-    _themeMode = mode;
+  UserProgress _progress = const UserProgress();
+  bool _isInitialized = false;
+  bool _isLoading = false;
+  String? _errorMessage;
+  int _selectedTabIndex = 0;
+
+  RefundiaRepository get repository => _repository;
+  UserProgress get progress => _progress;
+  bool get isInitialized => _isInitialized;
+  bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
+  int get selectedTabIndex => _selectedTabIndex;
+  ThemeMode get themeMode => _progress.themeMode;
+
+  List<RefundTopic> get topics => _repository.getTopics();
+  RefundTip? get featuredTip => _repository.getFeaturedTip();
+
+  int get totalTopicCount => _repository.getTopics().length;
+  int get completedTopicCount => _progress.completedTopicIds.length;
+  int get bookmarkedTopicCount => _progress.bookmarkedTopicIds.length;
+  int get checkedChecklistCount => _progress.checkedStepIds.length;
+  int get totalChecklistCount => _repository.getChecklistItems().length;
+
+  double get topicCompletionRate {
+    if (totalTopicCount == 0) return 0;
+    return (completedTopicCount / totalTopicCount).clamp(0.0, 1.0);
+  }
+
+  double get quizAccuracy {
+    int totalAnswered = 0;
+    int totalCorrect = 0;
+    for (final QuizAttempt attempt in _progress.quizAttempts) {
+      totalAnswered += attempt.total;
+      totalCorrect += attempt.score;
+    }
+    if (totalAnswered == 0) return 0;
+    return (totalCorrect / totalAnswered).clamp(0.0, 1.0);
+  }
+
+  /// Loads saved progress from offline storage without crashing on read issues.
+  Future<void> initialize() async {
+    if (_isInitialized) return;
+    _isLoading = true;
+    _errorMessage = null;
     notifyListeners();
+
+    try {
+      final LocalStorageService? storage = _storage;
+      if (storage != null) {
+        _progress = storage.loadProgress();
+      }
+    } on StorageException catch (error) {
+      _errorMessage = error.message;
+      _progress = const UserProgress();
+    } catch (_) {
+      _errorMessage = 'Unexpected error loading saved data. Using defaults.';
+      _progress = const UserProgress();
+    } finally {
+      _isLoading = false;
+      _isInitialized = true;
+      notifyListeners();
+    }
+  }
+
+  void selectTab(int index) {
+    if (index < 0 || index > 3 || _selectedTabIndex == index) return;
+    _selectedTabIndex = index;
+    notifyListeners();
+  }
+
+  void clearError() {
+    if (_errorMessage == null) return;
+    _errorMessage = null;
+    notifyListeners();
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    if (_progress.themeMode == mode) return;
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(themeMode: mode);
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _storage?.saveThemeMode(mode);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
+  Future<void> toggleTopicCompleted(String topicId) async {
+    final Set<String> updated = Set<String>.from(_progress.completedTopicIds);
+    if (!updated.add(topicId)) {
+      updated.remove(topicId);
+    }
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(completedTopicIds: updated);
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _storage?.saveCompletedTopics(updated);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
+  Future<void> toggleBookmark(String topicId) async {
+    final Set<String> updated = Set<String>.from(_progress.bookmarkedTopicIds);
+    if (!updated.add(topicId)) {
+      updated.remove(topicId);
+    }
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(bookmarkedTopicIds: updated);
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _storage?.saveBookmarkedTopics(updated);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
+  Future<void> toggleChecklistItem(String stepId) async {
+    final Set<String> updated = Set<String>.from(_progress.checkedStepIds);
+    if (!updated.add(stepId)) {
+      updated.remove(stepId);
+    }
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(checkedStepIds: updated);
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _storage?.saveCheckedChecklistIds(updated);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
+  Future<void> recordQuizAttempt(QuizAttempt attempt) async {
+    final List<QuizAttempt> updated = <QuizAttempt>[
+      attempt,
+      ..._progress.quizAttempts,
+    ].take(AppConstants.maxSavedQuizAttempts).toList(growable: false);
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(quizAttempts: updated);
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _storage?.saveQuizAttempts(updated);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
+  Future<void> resetProgress() async {
+    final UserProgress previous = _progress;
+    _progress = UserProgress(themeMode: _progress.themeMode);
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _storage?.clearProgress();
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
   }
 }

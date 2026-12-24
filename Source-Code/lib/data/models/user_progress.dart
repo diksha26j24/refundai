@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'quiz_attempt.dart';
 
-/// Stub model representing persisted offline user progress (completed in Milestone M1).
+/// Immutable snapshot of all offline user progress stored locally.
 class UserProgress {
   const UserProgress({
     this.completedTopicIds = const <String>{},
@@ -17,4 +17,20 @@ class UserProgress {
   final Set<String> checkedStepIds;
   final List<QuizAttempt> quizAttempts;
   final ThemeMode themeMode;
+
+  UserProgress copyWith({
+    Set<String>? completedTopicIds,
+    Set<String>? bookmarkedTopicIds,
+    Set<String>? checkedStepIds,
+    List<QuizAttempt>? quizAttempts,
+    ThemeMode? themeMode,
+  }) {
+    return UserProgress(
+      completedTopicIds: completedTopicIds ?? this.completedTopicIds,
+      bookmarkedTopicIds: bookmarkedTopicIds ?? this.bookmarkedTopicIds,
+      checkedStepIds: checkedStepIds ?? this.checkedStepIds,
+      quizAttempts: quizAttempts ?? this.quizAttempts,
+      themeMode: themeMode ?? this.themeMode,
+    );
+  }
 }
