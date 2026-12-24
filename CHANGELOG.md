@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [517921d] - 2026-12-24 15:48:47 IST
+
+- **Progression**: `28ce3e7` --> `a33ce5a` --> `517921d`
+- **Old Commit Hash**: `28ce3e7`
+- **New Commit Hash**: `517921d`
+- **Timestamp (IST)**: `2026-12-24 15:48:47 IST`
+- **Commit Message**: `feat(storage): add schema initialization, attempt validation, and offline persistence tests`
+
+### Progression Summary
+Added `StorageKeys.schemaVersion` and schema initialization in `LocalStorageService.create()`.
+Added validation in `LocalStorageService.loadProgress()` to filter out invalid `QuizAttempt` records while throwing `StorageException` on corrupt JSON.
+Expanded `test/unit/local_storage_service_test.dart` to verify full offline state persistence across simulated restarts (learning progress, bookmarks, quiz history, recent searches, recently viewed topics, theme, onboarding).
+Verified with `flutter analyze` (0 issues) and `flutter test` (35/35 passed). Committed 3 files (`+52 / -1`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the offline storage checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [28ce3e7] - 2026-12-24 15:39:43 IST
 
 - **Progression**: `5fec5d6` --> `99960e5` --> `28ce3e7`
