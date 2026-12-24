@@ -29,15 +29,16 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Refundia'), findsOneWidget);
-    expect(find.text('Know your refund steps clearly.'), findsOneWidget);
-    expect(find.text('Your Learning Progress'), findsOneWidget);
+    expect(find.text('Welcome to Refundia'), findsOneWidget);
+    expect(find.text('Learning Progress'), findsOneWidget);
+    expect(find.text('Continue Learning'), findsOneWidget);
 
     await tester.scrollUntilVisible(
-      find.text('Featured Refund Tip'),
+      find.text('Daily Refund Awareness Tip'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('Featured Refund Tip'), findsOneWidget);
+    expect(find.text('Daily Refund Awareness Tip'), findsOneWidget);
 
     await tester.tap(find.text('Learn').last);
     await tester.pumpAndSettle();
@@ -139,6 +140,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(controller.hasCompletedOnboarding, isTrue);
-    expect(find.text('Know your refund steps clearly.'), findsOneWidget);
+    expect(find.text('Welcome to Refundia'), findsOneWidget);
   });
 }

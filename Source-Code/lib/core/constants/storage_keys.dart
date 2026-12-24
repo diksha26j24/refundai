@@ -6,4 +6,5 @@ abstract final class StorageKeys {
   static const String quizAttempts = 'refundia.quiz_attempts';
   static const String themeMode = 'refundia.theme_mode';
   static const String onboardingCompleted = 'refundia.onboarding_completed';
+  static const String recentlyViewedTopics = 'refundia.recently_viewed_topics';
 }

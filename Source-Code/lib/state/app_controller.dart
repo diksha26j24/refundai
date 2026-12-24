@@ -24,6 +24,7 @@ class AppController extends ChangeNotifier {
   bool _isLoading = false;
   String? _errorMessage;
   int _selectedTabIndex = 0;
+  String _topicSearchQuery = '';
 
   RefundiaRepository get repository => _repository;
   UserProgress get progress => _progress;
@@ -31,11 +32,30 @@ class AppController extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
   int get selectedTabIndex => _selectedTabIndex;
+  String get topicSearchQuery => _topicSearchQuery;
   ThemeMode get themeMode => _progress.themeMode;
   bool get hasCompletedOnboarding => _progress.onboardingCompleted;
 
   List<RefundTopic> get topics => _repository.getTopics();
   RefundTip? get featuredTip => _repository.getFeaturedTip();
+
+  RefundTopic? get continueLearningTopic {
+    for (final RefundTopic topic in topics) {
+      if (!_progress.completedTopicIds.contains(topic.id)) {
+        return topic;
+      }
+    }
+    return topics.isEmpty ? null : topics.first;
+  }
+
+  List<RefundTopic> get recentlyViewedTopics {
+    final List<RefundTopic> result = <RefundTopic>[];
+    for (final String id in _progress.recentlyViewedTopicIds) {
+      final RefundTopic? topic = _repository.getTopicById(id);
+      if (topic != null) result.add(topic);
+    }
+    return result;
+  }
 
   int get totalTopicCount => _repository.getTopics().length;
   int get completedTopicCount => _progress.completedTopicIds.length;
@@ -88,6 +108,30 @@ class AppController extends ChangeNotifier {
     if (index < 0 || index > 3 || _selectedTabIndex == index) return;
     _selectedTabIndex = index;
     notifyListeners();
+  }
+
+  void setTopicSearchQuery(String query) {
+    if (_topicSearchQuery == query) return;
+    _topicSearchQuery = query;
+    notifyListeners();
+  }
+
+  Future<void> markTopicViewed(String topicId) async {
+    final List<String> updated = <String>[
+      topicId,
+      ..._progress.recentlyViewedTopicIds.where((String id) => id != topicId),
+    ].take(5).toList(growable: false);
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(recentlyViewedTopicIds: updated);
+    notifyListeners();
+
+    try {
+      await _storage?.saveRecentlyViewedTopics(updated);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
   }
 
   void clearError() {

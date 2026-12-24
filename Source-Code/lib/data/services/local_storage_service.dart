@@ -56,6 +56,9 @@ class LocalStorageService {
       );
       final bool onboardingCompleted =
           _prefs.getBool(StorageKeys.onboardingCompleted) ?? false;
+      final List<String> recentlyViewed =
+          _prefs.getStringList(StorageKeys.recentlyViewedTopics) ??
+          const <String>[];
       return UserProgress(
         completedTopicIds: completed,
         bookmarkedTopicIds: bookmarked,
@@ -63,6 +66,7 @@ class LocalStorageService {
         quizAttempts: attempts,
         themeMode: themeMode,
         onboardingCompleted: onboardingCompleted,
+        recentlyViewedTopicIds: recentlyViewed,
       );
     } catch (error) {
       throw StorageException(
@@ -126,6 +130,13 @@ class LocalStorageService {
     await _runWrite(
       () => _prefs.setBool(StorageKeys.onboardingCompleted, completed),
       'Could not save onboarding state.',
+    );
+  }
+
+  Future<void> saveRecentlyViewedTopics(List<String> topicIds) async {
+    await _runWrite(
+      () => _prefs.setStringList(StorageKeys.recentlyViewedTopics, topicIds),
+      'Could not save recently viewed topics.',
     );
   }
 
