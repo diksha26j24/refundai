@@ -4,6 +4,29 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5283076] - 2026-12-24 14:13:44 IST
+
+- **Progression**: `6889f60` --> `8776084` --> `5283076`
+- **Old Commit Hash**: `6889f60`
+- **New Commit Hash**: `5283076`
+- **Timestamp (IST)**: `2026-12-24 14:13:44 IST`
+- **Commit Message**: `feat(m1): implement Refundia architecture, theme, storage, and home dashboard`
+- **Screenshot**: `assets/screenshots/01-home-dashboard.png`
+
+### Progression Summary
+Implemented the Milestone M1 foundation: `AppConstants`, `AppException`/`StorageException`/`RouteNotFoundException`, Material 3 light & dark `AppTheme` (`RefundiaColors` extension), and centralized `AppRouter`.
+Added JSON serialization to `QuizAttempt`, `copyWith` to `UserProgress`, `LocalStorageService` over `SharedPreferences`, immutable `RefundiaRepository`, and `AppController` + `AppScope` (`ChangeNotifier`/`InheritedNotifier`).
+Built the full M1 `HomeScreen` dashboard (hero banner, progress summary, 2×2 Quick Actions, Featured Refund Tip, disclaimer, error banner) and captured `assets/screenshots/01-home-dashboard.png` (109,331 bytes, Chrome headless `960×920`).
+Added 4 unit test files and updated widget tests (`flutter analyze`: 0 issues; `flutter test`: 13/13 passed). Committed 25 files (`+1675 / -71`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the Milestone M1 architecture checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [6889f60] - 2026-12-24 13:11:51 IST
 
 - **Progression**: `d729434` --> `832f7be` --> `6889f60`
