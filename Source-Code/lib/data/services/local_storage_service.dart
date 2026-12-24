@@ -54,12 +54,15 @@ class LocalStorageService {
       final ThemeMode themeMode = _decodeThemeMode(
         _prefs.getString(StorageKeys.themeMode),
       );
+      final bool onboardingCompleted =
+          _prefs.getBool(StorageKeys.onboardingCompleted) ?? false;
       return UserProgress(
         completedTopicIds: completed,
         bookmarkedTopicIds: bookmarked,
         checkedStepIds: checked,
         quizAttempts: attempts,
         themeMode: themeMode,
+        onboardingCompleted: onboardingCompleted,
       );
     } catch (error) {
       throw StorageException(
@@ -116,6 +119,13 @@ class LocalStorageService {
     await _runWrite(
       () => _prefs.setString(StorageKeys.themeMode, mode.name),
       'Could not save theme preference.',
+    );
+  }
+
+  Future<void> saveOnboardingCompleted(bool completed) async {
+    await _runWrite(
+      () => _prefs.setBool(StorageKeys.onboardingCompleted, completed),
+      'Could not save onboarding state.',
     );
   }
 

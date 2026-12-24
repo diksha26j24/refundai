@@ -32,6 +32,7 @@ class AppController extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
   int get selectedTabIndex => _selectedTabIndex;
   ThemeMode get themeMode => _progress.themeMode;
+  bool get hasCompletedOnboarding => _progress.onboardingCompleted;
 
   List<RefundTopic> get topics => _repository.getTopics();
   RefundTip? get featuredTip => _repository.getFeaturedTip();
@@ -104,6 +105,22 @@ class AppController extends ChangeNotifier {
 
     try {
       await _storage?.saveThemeMode(mode);
+    } on StorageException catch (error) {
+      _progress = previous;
+      _errorMessage = error.message;
+      notifyListeners();
+    }
+  }
+
+  Future<void> completeOnboarding() async {
+    if (_progress.onboardingCompleted) return;
+    final UserProgress previous = _progress;
+    _progress = _progress.copyWith(onboardingCompleted: true);
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _storage?.saveOnboardingCompleted(true);
     } on StorageException catch (error) {
       _progress = previous;
       _errorMessage = error.message;

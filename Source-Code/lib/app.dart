@@ -54,7 +54,7 @@ class _RefundiaAppState extends State<RefundiaApp> {
             theme: AppTheme.light(),
             darkTheme: AppTheme.dark(),
             themeMode: _controller.themeMode,
-            initialRoute: AppRoutes.home,
+            initialRoute: AppRoutes.splash,
             onGenerateRoute: AppRouter.onGenerateRoute,
           );
         },

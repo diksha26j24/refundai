@@ -20,6 +20,13 @@ void main() {
     expect(progress.checkedStepIds, isEmpty);
     expect(progress.quizAttempts, isEmpty);
     expect(progress.themeMode, ThemeMode.system);
+    expect(progress.onboardingCompleted, isFalse);
+  });
+
+  test('persists onboarding completion locally', () async {
+    final LocalStorageService service = await LocalStorageService.create();
+    await service.saveOnboardingCompleted(true);
+    expect(service.loadProgress().onboardingCompleted, isTrue);
   });
 
   test('persists topics, bookmarks, checklist, attempts, and theme', () async {

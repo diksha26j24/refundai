@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../screens/bookmarks/bookmarks_screen.dart';
+import '../../screens/onboarding/onboarding_screen.dart';
+import '../../screens/onboarding/splash_screen.dart';
 import '../../screens/quiz/quiz_result_screen.dart';
 import '../../screens/quiz/quiz_session_screen.dart';
 import '../../screens/reference/checklist_screen.dart';
@@ -14,6 +16,8 @@ import '../errors/app_exception.dart';
 
 /// Named route constants for Refundia.
 abstract final class AppRoutes {
+  static const String splash = '/splash';
+  static const String onboarding = '/onboarding';
   static const String home = '/';
   static const String topicDetail = '/topics/detail';
   static const String quizSession = '/quiz/session';
@@ -30,6 +34,16 @@ abstract final class AppRouter {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     try {
       switch (settings.name) {
+        case AppRoutes.splash:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const SplashScreen(),
+          );
+        case AppRoutes.onboarding:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const OnboardingScreen(),
+          );
         case AppRoutes.home:
           return MaterialPageRoute<void>(
             settings: settings,

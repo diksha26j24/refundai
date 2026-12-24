@@ -22,8 +22,10 @@ void main() {
       repository: const RefundiaRepository(),
     );
     await controller.initialize();
+    await controller.completeOnboarding();
 
     await tester.pumpWidget(RefundiaApp(controller: controller));
+    await tester.pump(const Duration(milliseconds: 1200));
     await tester.pumpAndSettle();
 
     expect(find.text('Refundia'), findsOneWidget);
@@ -112,5 +114,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Reset Progress'), findsOneWidget);
     expect(find.text('Cancel'), findsOneWidget);
+  });
+
+  testWidgets('Splash transitions to Onboarding and persists Skip completion', (
+    WidgetTester tester,
+  ) async {
+    final AppController controller = AppController(
+      repository: const RefundiaRepository(),
+    );
+    await controller.initialize();
+    expect(controller.hasCompletedOnboarding, isFalse);
+
+    await tester.pumpWidget(RefundiaApp(controller: controller));
+    expect(find.text('Refundia'), findsOneWidget);
+    expect(find.text('Understand Your Refund Rights.'), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 1200));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Understand refund awareness'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(controller.hasCompletedOnboarding, isTrue);
+    expect(find.text('Know your refund steps clearly.'), findsOneWidget);
   });
 }
