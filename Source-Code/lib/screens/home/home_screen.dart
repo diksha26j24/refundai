@@ -7,6 +7,7 @@ import '../../data/models/refund_tip.dart';
 import '../../state/app_scope.dart';
 import '../../widgets/progress_summary_card.dart';
 import '../../widgets/quick_action_card.dart';
+import '../../widgets/refundia_logo.dart';
 import '../../widgets/section_header.dart';
 
 /// M1 Home dashboard presenting progress, featured guidance, and quick navigation.
@@ -214,42 +215,35 @@ class _HeroBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: <Color>[scheme.primary, scheme.primary.withValues(alpha: 0.8)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: scheme.primaryContainer.withValues(alpha: 0.45),
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: scheme.primary.withValues(alpha: 0.22),
+        ),
       ),
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: scheme.onPrimary.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(
-              'Offline-first • No sign-in required',
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: scheme.onPrimary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'Know your refund steps clearly.',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: scheme.onPrimary,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            AppConstants.appTagline,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: scheme.onPrimary.withValues(alpha: 0.9),
+          const RefundiaLogo(size: 48),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Know your refund steps clearly.',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: scheme.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  AppConstants.appTagline,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

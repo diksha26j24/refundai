@@ -5,6 +5,9 @@ import 'package:refundia/core/routing/app_router.dart';
 import 'package:refundia/data/repositories/refundia_repository.dart';
 import 'package:refundia/state/app_controller.dart';
 import 'package:refundia/state/app_scope.dart';
+import 'package:refundia/widgets/app_dialogs.dart';
+import 'package:refundia/widgets/refundia_card.dart';
+import 'package:refundia/widgets/refundia_logo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -64,5 +67,50 @@ void main() {
 
     expect(find.text('Could not open screen'), findsOneWidget);
     expect(find.text('Back to Home'), findsOneWidget);
+  });
+
+  testWidgets('RefundiaLogo, RefundiaCard, and AppDialogs render cleanly', (
+    WidgetTester tester,
+  ) async {
+    bool tapped = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(useMaterial3: true),
+        home: Scaffold(
+          body: Builder(
+            builder: (BuildContext context) {
+              return Column(
+                children: [
+                  const RefundiaLogo(size: 40, showWordmark: true),
+                  RefundiaCard(
+                    onTap: () => tapped = true,
+                    child: const Text('Card Content'),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      AppDialogs.showConfirmDialog(
+                        context,
+                        title: 'Reset Progress',
+                        message: 'Are you sure?',
+                      );
+                    },
+                    child: const Text('Open Dialog'),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Refundia'), findsOneWidget);
+    await tester.tap(find.text('Card Content'));
+    expect(tapped, isTrue);
+
+    await tester.tap(find.text('Open Dialog'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reset Progress'), findsOneWidget);
+    expect(find.text('Cancel'), findsOneWidget);
   });
 }
