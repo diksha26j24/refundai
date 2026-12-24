@@ -105,7 +105,7 @@ class AppController extends ChangeNotifier {
   }
 
   void selectTab(int index) {
-    if (index < 0 || index > 3 || _selectedTabIndex == index) return;
+    if (index < 0 || index > 4 || _selectedTabIndex == index) return;
     _selectedTabIndex = index;
     notifyListeners();
   }
