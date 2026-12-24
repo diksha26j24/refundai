@@ -7,6 +7,7 @@ import '../../screens/quiz/quiz_result_screen.dart';
 import '../../screens/quiz/quiz_session_screen.dart';
 import '../../screens/reference/checklist_screen.dart';
 import '../../screens/reference/glossary_screen.dart';
+import '../../screens/reference/guidance_workflow_screen.dart';
 import '../../screens/reference/templates_screen.dart';
 import '../../screens/settings/settings_screen.dart';
 import '../../screens/shell/app_shell.dart';
@@ -24,6 +25,7 @@ abstract final class AppRoutes {
   static const String quizResult = '/quiz/result';
   static const String checklist = '/reference/checklist';
   static const String glossary = '/reference/glossary';
+  static const String guidanceWorkflow = '/reference/guidance';
   static const String templates = '/reference/templates';
   static const String bookmarks = '/bookmarks';
   static const String settings = '/settings';
@@ -77,6 +79,11 @@ abstract final class AppRouter {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => const GlossaryScreen(),
+          );
+        case AppRoutes.guidanceWorkflow:
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const GuidanceWorkflowScreen(),
           );
         case AppRoutes.templates:
           return MaterialPageRoute<void>(
