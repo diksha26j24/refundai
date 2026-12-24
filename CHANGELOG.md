@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9911fbb] - 2026-12-24 14:56:39 IST
+
+- **Progression**: `8fbb68d` --> `50be10c` --> `9911fbb`
+- **Old Commit Hash**: `8fbb68d`
+- **New Commit Hash**: `9911fbb`
+- **Timestamp (IST)**: `2026-12-24 14:56:39 IST`
+- **Commit Message**: `feat(m3): add interactive refund guidance decision engine and workflow screen`
+
+### Progression Summary
+Implemented `RefundGuidanceEngine` (`lib/data/services/refund_guidance_engine.dart`) evaluating purchase type, payment method, problem type, and refund status into structured educational next steps.
+Built `GuidanceWorkflowScreen` (`lib/screens/reference/guidance_workflow_screen.dart`) and wired `/reference/guidance` in `AppRouter`.
+Included suggested actions, documents to preserve, evidence checklist, complaint channels, escalation info, a security reminder (never share OTPs/PINs/CVV), and an outcome disclaimer.
+Verified with `flutter analyze` (0 issues) and `flutter test` (22/22 passed). Committed 4 files (`+502`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the refund guidance workflow checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [8fbb68d] - 2026-12-24 14:52:59 IST
 
 - **Progression**: `9cfaba7` --> `669a377` --> `8fbb68d`
