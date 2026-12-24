@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [28ce3e7] - 2026-12-24 15:39:43 IST
+
+- **Progression**: `5fec5d6` --> `99960e5` --> `28ce3e7`
+- **Old Commit Hash**: `5fec5d6`
+- **New Commit Hash**: `28ce3e7`
+- **Timestamp (IST)**: `2026-12-24 15:39:43 IST`
+- **Commit Message**: `feat(faq): add searchable categorized FAQ module with related topics and sources`
+
+### Progression Summary
+Extended `FaqItem` and `faqs_seed.dart` with 9 categorized FAQs covering delayed refunds, failed UPI transactions, duplicate payments, online returns, cancelled orders, subscription cancellations, bank disputes, refund eligibility, and complaint escalation.
+Implemented `FaqScreen` (`lib/screens/reference/faq_screen.dart`) with expandable questions, live search, category filter chips, source references, and direct `Read Related Topic` navigation.
+Wired `/reference/faqs` in `AppRouter` and `ReferenceHubScreen`, and added `test/widget/faq_screen_test.dart`.
+Verified with `flutter analyze` (0 issues) and `flutter test` (34/34 passed). Committed 6 files (`+323 / -23`) excluding `Common-Template/`.
+
+### Keylogger Report
+No new `.log` file was added to `setup/keylogger/Windows/logs/` since the previous commit.
+The newest file in `setup/keylogger/Windows/logs/` remains `2026-12-24__11-00-52.log` (2,225 bytes, last modified `2026-12-24 11:59:12`), covering the earlier VS Code/OpenCode session.
+The keylogger was not executed during this step, so no keystrokes were recorded for the FAQ module checkpoint.
+Python is missing on this machine, so `CHANGELOG.md` was updated directly following `SKILL.md`.
+
+---
+
 ## [5fec5d6] - 2026-12-24 15:33:04 IST
 
 - **Progression**: `88b2082` --> `7fd9b20` --> `5fec5d6`
