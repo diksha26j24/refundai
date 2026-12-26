@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3896e5d] - 2026-12-26 11:42:28 IST
+
+- **Progression**: `6a5818f` --> `59e1aa3` --> `3896e5d`
+- **Old Commit Hash**: `6a5818f`
+- **New Commit Hash**: `3896e5d`
+- **Timestamp (IST)**: `2026-12-26 11:42:28 IST`
+- **Commit Message**: `docs(readme): add complete Refundia README and final project documentation`
+
+### Progression Summary
+Updated `README.md` at the repository root with all 17 project documentation sections, including the 5 mandatory College README sections (Application Name, Application ID `com.example.refundia`, Application Features, End Users, and Technical Flow) plus installation, testing, APK/AAB, and disclaimer details.
+Verified `flutter clean`, `flutter pub get`, `flutter analyze` (0 issues), and `flutter test` (39/39 passed), as well as release APK (`48.71 MB`) and AAB (`48.42 MB`) outputs in `apk/`.
+Confirmed `android/local.properties`, secrets, `Common-Template/`, and `.apk`/`.aab` binaries remain excluded from Git.
+
+### Keylogger Report
+The invasive keylogger was not executed during this final submission step; its verification was not performed.
+Recommended privacy-preserving alternative: standard Git commit history, `CHANGELOG.md` progression entries, and Flutter test/analyze logs.
+
+---
+
 ## [6a5818f] - 2026-12-24 15:58:19 IST
 
 - **Progression**: `3b964e6` --> `6c96832` --> `6a5818f`
